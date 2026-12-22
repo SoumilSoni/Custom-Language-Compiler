@@ -30,6 +30,7 @@ int Interpreter::executeFunction(AST* node,bool &returned){
                 return result;
             }
         }
+        return 0;
     }
 
     if(IfNode* ifnode=dynamic_cast<IfNode*>(node)){
@@ -188,29 +189,29 @@ int Interpreter::visit(AST* node){
         }
     }
 
-    if(IfNode* ifNode=dynamic_cast<IfNode*>(node)){
-        if(visit(ifNode->condition)){
-            visit(ifNode->thenbody);
-        }else if(ifNode->elsebody!=NULL){
-            visit(ifNode->elsebody);
-        }
-        return 0;
-    }
+    // if(IfNode* ifNode=dynamic_cast<IfNode*>(node)){
+    //     if(visit(ifNode->condition)){
+    //         visit(ifNode->thenbody);
+    //     }else if(ifNode->elsebody!=NULL){
+    //         visit(ifNode->elsebody);
+    //     }
+    //     return 0;
+    // }
 
-    if(WhileNode* whileNode=dynamic_cast<WhileNode*>(node)){
-        while(visit(whileNode->condition)){
-            visit(whileNode->body);
-        }
-        return 0;
-    }
+    // if(WhileNode* whileNode=dynamic_cast<WhileNode*>(node)){
+    //     while(visit(whileNode->condition)){
+    //         visit(whileNode->body);
+    //     }
+    //     return 0;
+    // }
 
-    if(BlockNode* body=dynamic_cast<BlockNode*>(node)){
-        int result=0;
-        for(AST* statement:body->statements){
-            result=visit(statement);
-        }
-        return result;
-    }
+    // if(BlockNode* body=dynamic_cast<BlockNode*>(node)){
+    //     int result=0;
+    //     for(AST* statement:body->statements){
+    //         result=visit(statement);
+    //     }
+    //     return result;
+    // }
 
     throw runtime_error("Invalid AST node");
 }
