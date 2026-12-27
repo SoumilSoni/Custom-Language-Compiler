@@ -64,24 +64,39 @@ Token Lexer::identifier(){
     }
     
     //identifying keywords
+
+    if(result=="true"){
+        return Token(TRUE,"true");
+    }
+
+    if(result=="false"){
+        return Token(FALSE,"false");
+    }
+
     if(result=="if"){
         return Token(IF,"if");
     }
+
     if(result=="else"){
         return Token(ELSE,"else");
     }
+
     if(result=="while"){
         return Token(WHILE,"while");
     }
+
     if(result=="int"){
         return Token(INT,"int");
     }
+
     if(result=="bool"){
         return Token(BOOL,"bool");
     }
+
     if(result=="return"){
         return Token(RETURN,"return");
     }
+
     return Token(IDENTIFIER,result);
 }
 
@@ -89,12 +104,16 @@ Token Lexer::identifier(){
 Token Lexer::getNextToken(){
     
     while(currChar!='\0'){
+
         //Removes white spaces
+
         if(currChar==' ' || currChar=='\t' ||currChar=='\n'){
             skipWhiteSpace();
             continue;
         }
+
         //detect the variable in the string and convert it into token
+
         if(
             (currChar>='a' && currChar<='z') ||
             (currChar>='A' && currChar<='Z')
@@ -104,12 +123,15 @@ Token Lexer::getNextToken(){
 
         //detect the equal_to operator and convert it into token
         //it is placed before the assignment check beacuse the lexer works on a rule that is "Longest matching first"
+
         if(currChar=='=' && peek()=='='){
             advance();
             advance();
             return Token(EQUAL,"==");
         }
+
         //detect not_equal_to operator and convert it into token
+
         if(currChar=='!' && peek()=='='){
             advance();
             advance();
@@ -123,15 +145,18 @@ Token Lexer::getNextToken(){
             advance();
             return Token(AND,"&&");
         }
+
         if(currChar=='|' && peek()=='|'){
             advance();
             advance();
             return Token(OR,"||");
         }
+
         if(currChar=='!'){
             advance();
             return Token(NOT,"!");
         }
+
         //detect the comparison operator and convert them into token
 
         //detect greater_than and greater_than_equal_to operators and convert them into token
@@ -143,7 +168,9 @@ Token Lexer::getNextToken(){
             }
             return Token(GREATER,">");
         }
+
         //detect less_than and less_than_equal_to operators and convert them into token
+
         if(currChar=='<'){
             advance();
             if(currChar=='='){
@@ -152,12 +179,16 @@ Token Lexer::getNextToken(){
             }
             return Token(LESS,"<");
         }
+
         //detect the assignment operator and convert it into token
+
         if(currChar=='='){
             advance();
             return Token(ASSIGN,"=");
         }
+
         //detect a number in the string and convert it into token
+
         if(currChar>='0' && currChar<='9'){
             return number();
         }
@@ -173,43 +204,55 @@ Token Lexer::getNextToken(){
             advance();
             return Token(PLUS,"+");
         }
+
         if(currChar=='-'){
             advance();
             return Token(MINUS,"-");
         }
+
         if(currChar=='*'){
             advance();
             return Token(MULTIPLY,"*");
         }
+
         if(currChar=='/'){
             advance();
             return Token(DIVIDE,"/");
         }
+
         // detect brackets and convert them into token
+
         if(currChar=='('){
             advance();
             return Token(LEFTPAREN,"(");
         }
+
         if(currChar==')'){
             advance();
             return Token(RIGHTPAREN,")");
         }
+
         if(currChar=='{'){
             advance();
             return Token(LEFTBRAC,"{");
         }
+
         if(currChar=='}'){
             advance();
             return Token(RIGHTBRAC,"}");
         }
+
         // detect the semicolon and convert it into token(it works as a statement seperator)
+
         if(currChar==';'){
             advance();
             return Token(SEMI,";");
         }
+
         //If the character doesn't belong to any of the symbol then it will throw an error.
         throw runtime_error("Invalid Character");
     }
+
     //At last it return the END(i.e the string has completetly scanned).
     return Token(END,"");
 }

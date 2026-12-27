@@ -22,7 +22,13 @@ string IRProgram::operandToString(IROperand* operand){
     }
 
     if(ConstantOperand* cons=dynamic_cast<ConstantOperand*>(operand)){
-        return to_string(cons->value);
+        if(cons->type==DataType::INT){
+            return to_string(cons->value);
+        }else if(cons->value==1){
+            return "true";
+        }else{
+            return "false";
+        }
     }
 
     return "";

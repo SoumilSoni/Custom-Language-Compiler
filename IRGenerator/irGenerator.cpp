@@ -221,6 +221,10 @@ IROperand* IRGenerator::visitExpression(AST* node){
         return new ConstantOperand(DataType::INT,stoi(numberNode->value));
     }
 
+    if(BooleanNode* booleanNode=dynamic_cast<BooleanNode*>(node)){
+        return new ConstantOperand(DataType::BOOL,booleanNode->value);
+    }
+
     if(VariableNode* variableNode=dynamic_cast<VariableNode*>(node)){
         Symbol* sym=currScope->lookup(variableNode->name);
         if(sym==nullptr){

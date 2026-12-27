@@ -9,6 +9,8 @@ using namespace std;
 //It defines all possible token types or names of all possible tokens in the language
 enum tokenType{ 
     NUMBER,                 //numbers
+    TRUE,                   //true keyword
+    FALSE,                  //false keyword
     PLUS,                   //+
     MINUS,                  //-
     MULTIPLY,               //*

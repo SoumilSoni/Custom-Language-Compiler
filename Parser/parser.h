@@ -95,7 +95,7 @@ public:
                                             C -> E((== | != | >= | > | <= | <) E)?                      (implemented using comparison function)
                                             E -> T ((+ | -) T)*                                         (implemented using expression function)
                                             T → F ((* | /) F)*                                          (implemented using term function)
-                                            F -> (+|-)F | number | identifier | (L) | Fc                (implemented using factor function)
+                                            F -> (+|-)F | number | true | false | identifier | (L) | Fc                (implemented using factor function)
                                             Fc -> id(Al)                    (Fc=FUNCTION CALL)
                                             Al -> id (,id | epsilon)*       (Al=ARGUMENT LIST)
 */

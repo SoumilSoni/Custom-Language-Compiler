@@ -96,6 +96,10 @@ int Interpreter::visit(AST* node){
         return stoi(numberNode->value);
     }
 
+    if(BooleanNode* booleanNode=dynamic_cast<BooleanNode*>(node)){
+        return booleanNode->value;
+    }
+    
     if(VariableNode* varNode=dynamic_cast<VariableNode*>(node)){
         auto it=currFrame->lookup(varNode->name);
         if(it==nullptr){
@@ -188,30 +192,6 @@ int Interpreter::visit(AST* node){
                 throw runtime_error("Invalid Binary Operator: "+opNode->op.value);
         }
     }
-
-    // if(IfNode* ifNode=dynamic_cast<IfNode*>(node)){
-    //     if(visit(ifNode->condition)){
-    //         visit(ifNode->thenbody);
-    //     }else if(ifNode->elsebody!=NULL){
-    //         visit(ifNode->elsebody);
-    //     }
-    //     return 0;
-    // }
-
-    // if(WhileNode* whileNode=dynamic_cast<WhileNode*>(node)){
-    //     while(visit(whileNode->condition)){
-    //         visit(whileNode->body);
-    //     }
-    //     return 0;
-    // }
-
-    // if(BlockNode* body=dynamic_cast<BlockNode*>(node)){
-    //     int result=0;
-    //     for(AST* statement:body->statements){
-    //         result=visit(statement);
-    //     }
-    //     return result;
-    // }
 
     throw runtime_error("Invalid AST node");
 }

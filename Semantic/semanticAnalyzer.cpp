@@ -30,6 +30,10 @@ DataType SemanticAnalyzer::analyzeExpression(AST* node){
         return DataType::INT;
     }
     
+    if(BooleanNode* booleanNode=dynamic_cast<BooleanNode*>(node)){
+        return DataType::BOOL;
+    }
+
     if(VariableNode* varnode=dynamic_cast<VariableNode*>(node)){
         string varname=varnode->name;
         Symbol* sym=currScope->lookup(varname);
@@ -81,6 +85,7 @@ DataType SemanticAnalyzer::analyzeExpression(AST* node){
         }
         throw runtime_error("Binary Operator Type mismatch");
     }
+
 }
 
 void SemanticAnalyzer::analyzeFunctionBodies(FunctionNode* function){
@@ -172,16 +177,7 @@ void SemanticAnalyzer::visit(AST* node){
         if(declarenode->initializer){
             DataType declareType=declarenode->type;
             DataType rhsType=analyzeExpression(declarenode->initializer);
-            NumberNode* numnode=dynamic_cast<NumberNode*>(declarenode->initializer);
-            if(declareType==rhsType){
-
-            }else if(
-            (declareType==DataType::BOOL) && 
-            (numnode) && 
-            (numnode->value=="0" || numnode->value=="1")
-            ){
-                 
-            }else{
+            if(declareType!=rhsType){
                 throw runtime_error("Type Mismatch");
             }
             Symbol* var=currScope->lookup(varname);
@@ -198,17 +194,8 @@ void SemanticAnalyzer::visit(AST* node){
         }
         DataType lhsType=sym->type;
         DataType rhsType=analyzeExpression(assignnode->right);
-        NumberNode* numnode=dynamic_cast<NumberNode*>(assignnode->right);
-        if(lhsType==rhsType){
-            
-        }else if(
-            (lhsType==DataType::BOOL) && 
-            (numnode) && 
-            (numnode->value=="0" || numnode->value=="1")
-        ){
-            
-        }else{
-            throw runtime_error("Type Mismatch");
+        if(lhsType!=rhsType){
+            throw runtime_error("Type Mismatch");   
         }
         sym->initialized=true;
         return ;

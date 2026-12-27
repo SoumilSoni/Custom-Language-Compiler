@@ -24,6 +24,15 @@ public:
     }
 };
 
+//Boolean Node is a child class inheriting AST class. This class will be used to represent a boolean value in the syntax tree.
+class BooleanNode:public AST{
+public:
+    bool value;
+    BooleanNode(bool value){
+        this->value=value;
+    }
+};
+
 //BinaryOpNode is a child class inheriting AST class. This class will be representing the binary operator which will have a left and right pointer that will be pointing to the two operands.
 class BinaryOpNode:public AST{
 public:
@@ -186,5 +195,6 @@ public:
                                     12. declareNode class
                                     13. returnNode class
                                     14. functionCallNode class
+                                    15. BooleanNode class
 
 */

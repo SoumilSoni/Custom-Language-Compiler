@@ -108,6 +108,12 @@ AST* Parser::factor(){
         //it consumes the token moves forward and create a node in syntax tree and return its pointer
         eat(token.type);
         return new NumberNode(token.value);
+    }else if(token.type==TRUE){
+        eat(TRUE);
+        return new BooleanNode(true);
+    }else if(token.type==FALSE){
+        eat(FALSE);
+        return new BooleanNode(false);
     }else if(token.type==LEFTPAREN){ //This implements the grammer rule F -> (E)
         eat(LEFTPAREN);
         AST* node=comparison();
