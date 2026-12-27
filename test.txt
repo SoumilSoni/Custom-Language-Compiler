@@ -1,0 +1,85 @@
+"int factorial(int n) {"
+            "if (n <= 1) {"
+                "return 1;"
+            "}"
+            "return n * factorial(n - 1);"
+        "}"
+        "int add(int a, int b) {"
+            "int result = a + b;"
+            "return result;"
+        "}"
+
+        "int main() {"
+            // Variable declarations
+            "int x = 10;"
+            "int y = 20;"
+            "int z;"
+
+            "bool flag = 1;"
+
+            // Arithmetic operators
+            "z = x + y;"
+            "z = x - y;"
+            "z = x * y;"
+            "z = x / y;"
+
+            // Unary operators
+            "z = -x;"
+            "z = +y;"
+
+            // Comparison operators
+            "bool a = x > y;"
+            "bool b = x < y;"
+            "bool c = x >= y;"
+            "bool d = x <= y;"
+            "bool e = x == y;"
+            "bool f = x != y;"
+
+            // Logical operators
+            "bool g = a && b;"
+            "bool h = a || b;"
+            "bool i = !flag;"
+
+            // If-else
+            "if (x > y) {"
+                "z = 100;"
+            "}else {"
+                "z = 200;"
+            "}"
+
+            // If without else
+            "if (x < y) {"
+                "z = 300;"
+            "}"
+
+            // Nested if
+            "if (x > 0) {"
+                "if (y > 0) {"
+                    "z = 400;"
+                "}"
+            "}"
+
+            // While loop
+            "int count = 0;"
+
+            "while (count < 5) {"
+                "count = count + 1;"
+            "}"
+
+            // Nested block and scope
+            // "{"
+            //     "int temp = 50;"
+            //     "z = temp;"
+            // "}"
+
+            // Function calls
+            "z = add(10, 20);"
+
+            // Nested function calls
+            "z = add(add(1, 2), add(3, 4));"
+
+            // Recursive function call
+            "z = factorial(5);"
+
+            "return z;"
+        "}"

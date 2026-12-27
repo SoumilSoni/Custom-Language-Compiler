@@ -102,6 +102,20 @@ Token Lexer::getNextToken(){
             return identifier();
         }
 
+        //detect the equal_to operator and convert it into token
+        //it is placed before the assignment check beacuse the lexer works on a rule that is "Longest matching first"
+        if(currChar=='=' && peek()=='='){
+            advance();
+            advance();
+            return Token(EQUAL,"==");
+        }
+        //detect not_equal_to operator and convert it into token
+        if(currChar=='!' && peek()=='='){
+            advance();
+            advance();
+            return Token(NOT_EQUAL,"!=");
+        }
+
         //detect logical operator and convert them into token
 
         if(currChar=='&' && peek()=='&'){
@@ -120,19 +134,6 @@ Token Lexer::getNextToken(){
         }
         //detect the comparison operator and convert them into token
 
-        //detect the equal_to operator and convert it into token
-        //it is placed before the assignment check beacuse the lexer works on a rule that is "Longest matching first"
-        if(currChar=='=' && peek()=='='){
-            advance();
-            advance();
-            return Token(EQUAL,"==");
-        }
-        //detect not_equal_to operator and convert it into token
-        if(currChar=='!' && peek()=='='){
-            advance();
-            advance();
-            return Token(NOT_EQUAL,"!=");
-        }
         //detect greater_than and greater_than_equal_to operators and convert them into token
         if(currChar=='>'){
             advance();

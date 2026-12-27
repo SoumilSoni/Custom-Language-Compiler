@@ -11,7 +11,6 @@ using namespace std;
 class SemanticAnalyzer{
 private:
     Scope* currScope; //It points to the current scope of the program
-    FunctionTable functionTable;
     FunctionSymbol* currFunction;
     void visit(AST* node); //It visit the statement nodes of the program in the AST and check they are semantically correct or not
     void collectFunctions(FunctionNode* functionNode);
@@ -23,6 +22,7 @@ private:
 public:  
     SemanticAnalyzer();
     void analyze(AST* root); //It analyses the whole AST and call visit() helper function to analyze the whole AST
+    FunctionTable functionTable;
 };
 
 #endif

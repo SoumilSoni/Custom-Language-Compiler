@@ -111,9 +111,6 @@ public:
     }
 };
 
-
-
-
 //IfNode is a child class inherting AST class. This class is representing the if-else statements. It stores the condition of the if-statement the code inside if-else statement
 class IfNode:public AST{
 public: 
@@ -184,5 +181,10 @@ public:
                                     7. blockNode class
                                     8. ifNode class
                                     9. whileNode class
+                                    10. parameterNode class
+                                    11. functionNode class
+                                    12. declareNode class
+                                    13. returnNode class
+                                    14. functionCallNode class
 
 */
